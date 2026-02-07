@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABELonthetrack | Producteur Musical</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary: #f7931e;
+            --accent: #ffd700;
+            --dark: #0a0a0a;
+            --dark-light: #1a1a1a;
+            --gray: #2a2a2a;
+            --light: #ffffff;
+            --text-gray: #b0b0b0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .admin-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 1rem;
+            display: none;
+        }
+
+        .admin-badge.active {
+            display: inline-block;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 5% 80px;
+            overflow: hidden;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 0, 0, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--light), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+        }
+
+        /* Video Carousel */
+        .video-carousel {
+            margin-top: 3rem;
+            position: relative;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .carousel-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: var(--dark-light);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img, .carousel-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-nav:hover {
+            background: var(--primary);
+        }
+
+        .carousel-prev { left: 1rem; }
+        .carousel-next { right: 1rem; }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .edit-title-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 1rem;
+            display: none;
+        }
+
+        .admin-mode .edit-title-btn {
+            display: inline-block;
+        }
+
+        /* Biographie */
+        .bio {
+            background: linear-gradient(135deg, var(--dark-light), var(--dark));
+        }
+
+        .bio-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bio-image {
+            position: relative;
+        }
+
+        .bio-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+        }
+
+        .bio-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .bio-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .bio-content p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .bio-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .bio-badge-item {
+            background: var(--gray);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            background: var(--dark);
+        }
+
+        .beats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .beat-card {
+            background: var(--dark-light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .beat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .beat-image {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .beat-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .beat-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .beat-card:hover .beat-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .play-btn::after {
+            content: '▶';
+            color: white;
+            font-size: 2rem;
+            margin-left: 5px;
+        }
+
+        .beat-info {
+            padding: 1.5rem;
+        }
+
+        .beat-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .beat-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .beat-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .beat-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .beat-btn-download {
+            background: var(--primary);
+            color: white;
+        }
+
+        .beat-btn-download:hover {
+            background: var(--primary-dark);
+        }
+
+        .beat-btn-link {
+            background: var(--gray);
+            color: white;
+        }
+
+        .beat-btn-link:hover {
+            background: #3a3a3a;
+        }
+
+        .beat-btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .beat-btn-whatsapp:hover {
+            background: #128c7e;
+        }
+
+        .admin-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none;
+            gap: 0.5rem;
+        }
+
+        .admin-mode .admin-actions {
+            display: flex;
+        }
+
+        .admin-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .admin-btn-edit {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .admin-btn-delete {
+            background: #ff4444;
+            color: white;
+        }
+
+        .add-beat-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        .admin-mode .add-beat-btn {
+            display: block;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--dark-light);
+            padding: 1rem 5%;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 999;
+            border-top: 1px solid var(--primary);
+        }
+
+        .audio-player.active {
+            display: flex;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-info h4 {
+            font-size: 1rem;
+        }
+
+        .player-info p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .player-btn {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .player-btn:hover {
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: var(--gray);
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Collaborations */
+        .collabs {
+            background: var(--dark-light);
+            overflow: hidden;
+        }
+
+        .collabs-scroll {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+
+        .collabs-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .collab-card {
+            min-width: 250px;
+            background: var(--gray);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .collab-card:hover {
+            transform: scale(1.05);
+        }
+
+        .collab-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .collab-info {
+            padding: 1.5rem;
+        }
+
+        .collab-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .collab-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .collab-info a {
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .add-collab-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        .admin-mode .add-collab-btn {
+            display: block;
+        }
+
+        /* Services */
+        .services {
+            background: var(--dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--dark-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .edit-service-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+        }
+
+        .admin-mode .edit-service-btn {
+            display: block;
+        }
+
+        /* Témoignages */
+        .testimonials {
+            background: var(--dark-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-header h4 {
+            font-size: 1.1rem;
+        }
+
+        .testimonial-header p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        .add-testimonial-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        .admin-mode .add-testimonial-btn {
+            display: block;
+        }
+
+        /* Réservation */
+        .booking {
+            background: var(--dark);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--dark-light);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            background: var(--gray);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--dark-light);
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            width: 60px;
+            height: 60px;
+            background: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+        }
+
+        .admin-trigger {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .admin-trigger.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-light);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--gray);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .bio-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .bio-image {
+                margin: 0 auto;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .audio-player {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .progress-bar {
+                width: 100%;
+            }
+
+            .services-grid,
+            .beats-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Visualizer */
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 30px;
+        }
+
+        .visualizer-bar {
+            width: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            animation: dance 0.5s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { height: 10%; }
+            50% { height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ABELonthetrack</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#biographie">Biographie</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#collaborations">Collaborations</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reservation">Réservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <span class="admin-badge" id="adminBadge">ADMIN</span>
+        </ul>
+        <button class="btn btn-primary" id="adminToggleBtn" style="display:none; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="toggleAdmin()">Quitter Admin</button>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <video class="hero-video-bg" autoplay muted loop id="heroVideo">
+            <source src="" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="heroTitle">ABELonthetrack</h1>
+            <p id="heroSubtitle">Producteur Musical & Beatmaker - Abidjan, Côte d'Ivoire</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary">Écouter mes beats</a>
+                <a href="#reservation" class="btn btn-secondary">Réserver une session</a>
+            </div>
+            
+            <!-- Video Carousel -->
+            <div class="video-carousel">
+                <div class="carousel-container" id="carouselContainer">
+                    <div class="carousel-slide active">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3Ctext fill='%23ff6b35' font-size='40' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EPodcast%3C/text%3E%3C/svg%3E" alt="Podcast">
+                    </div>
+                </div>
+                <button class="carousel-nav carousel-prev" onclick="prevSlide()">‹</button>
+                <button class="carousel-nav carousel-next" onclick="nextSlide()">›</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+        <button class="edit-title-btn" onclick="editSection('hero')">Modifier</button>
+    </section>
+
+    <!-- Biographie -->
+    <section class="bio" id="biographie">
+        <h2 class="section-title">Biographie <button class="edit-title-btn" onclick="editSection('bio')">Modifier</button></h2>
+        <div class="bio-container">
+            <div class="bio-image">
+                <img id="bioPhoto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231a1a1a' width='400' height='500'/%3E%3Ctext fill='%23ff6b35' font-size='30' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EPhoto%3C/text%3E%3C/svg%3E" alt="ABELonthetrack">
+                <div class="bio-badge">15+ Ans d'expérience</div>
+                <input type="file" id="bioPhotoInput" accept="image/*" style="display:none" onchange="updateBioPhoto(event)">
+            </div>
+            <div class="bio-content">
+                <h3 id="bioName">ABELonthetrack</h3>
+                <p id="bioText1">Né et raised à Abidjan, Côte d'Ivoire, ABELonthetrack a découvert sa passion pour la musique électronique dans les rues animées de Treichville et Yopougon.</p>
+                <p id="bioText2">Influencé par le Coupé-Décalé, le Zouglou et l'Afrobeat, il a développé un son unique qui fusionne les rythmes ivoiriens avec les sonorités modernes de la musique électronique.</p>
+                <p id="bioText3">Depuis la création de son studio à Abidjan, il a produit pour les plus grands noms de la musique ivoirienne et internationale.</p>
+                <div class="bio-badges">
+                    <span class="bio-badge-item" id="bioBadge1">🇨🇮 Abidjan, CI</span>
+                    <span class="bio-badge-item" id="bioBadge2">🎵 Coupé-Décalé</span>
+                    <span class="bio-badge-item" id="bioBadge3">🏆 Multi-platine</span>
+                    <span class="bio-badge-item" id="bioBadge4">🎧 Disponible</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Portfolio <button class="edit-title-btn" onclick="editSection('portfolio')">Modifier</button></h2>
+        <div class="beats-grid" id="beatsGrid">
+            <!-- Beats will be loaded here -->
+        </div>
+        <button class="add-beat-btn" onclick="openModal('beatModal')">+ Ajouter un Beat</button>
+    </section>
+
+    <!-- Collaborations -->
+    <section class="collabs" id="collaborations">
+        <h2 class="section-title">Collaborations <button class="edit-title-btn" onclick="editSection('collabs')">Modifier</button></h2>
+        <div class="collabs-scroll" id="collabsScroll">
+            <!-- Collaborations will be loaded here -->
+        </div>
+        <button class="add-collab-btn" onclick="openModal('collabModal')">+ Ajouter un Artiste</button>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <h2 class="section-title">Services <button class="edit-title-btn" onclick="editSection('services')">Modifier</button></h2>
+        <div class="services-grid" id="servicesGrid">
+            <!-- Services will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Témoignages <button class="edit-title-btn" onclick="editSection('testimonials')">Modifier</button></h2>
+        <div class="testimonials-grid" id="testimonialsGrid">
+            <!-- Testimonials will be loaded here -->
+        </div>
+        <button class="add-testimonial-btn" onclick="openModal('testimonialModal')">+ Ajouter un Témoignage</button>
+    </section>
+
+    <!-- Réservation -->
+    <section class="booking" id="reservation">
+        <h2 class="section-title">Réserver une Session <button class="edit-title-btn" onclick="editSection('booking')">Modifier</button></h2>
+        <form class="booking-form" onsubmit="handleBooking(event)">
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Téléphone</label>
+                <input type="tel" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label>Type de session</label>
+                <select name="service" id="bookingService" required>
+                    <option value="production">Production sur mesure</option>
+                    <option value="recording">Session d'enregistrement</option>
+                    <option value="mixing">Mixage & Mastering</option>
+                    <option value="coaching">Coaching artistique</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date souhaitée</label>
+                <input type="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer la demande</button>
+        </form>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact <button class="edit-title-btn" onclick="editSection('contact')">Modifier</button></h2>
+        <p>Retrouvez-moi sur les réseaux sociaux</p>
+        <div class="contact-links" id="contactLinks">
+            <a href="https://instagram.com" target="_blank" class="contact-link" data-network="instagram" onclick="return handleSocialClick(this, 'instagram')">📷</a>
+            <a href="https://twitter.com" target="_blank" class="contact-link" data-network="twitter" onclick="return handleSocialClick(this, 'twitter')">🐦</a>
+            <a href="https://youtube.com" target="_blank" class="contact-link" data-network="youtube" onclick="return handleSocialClick(this, 'youtube')">▶️</a>
+            <a href="https://tiktok.com" target="_blank" class="contact-link" data-network="tiktok" onclick="return handleSocialClick(this, 'tiktok')">🎵</a>
+            <a href="https://wa.me/22500000000" target="_blank" class="contact-link" data-network="whatsapp" onclick="return handleSocialClick(this, 'whatsapp')">💬</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">ABELonthetrack</div>
+            <p>&copy; 2024 ABELonthetrack. Tous droits réservés.</p>
+            <div class="footer-social">
+                <a href="https://instagram.com" target="_blank" data-network="instagram" onclick="return handleSocialClick(this, 'instagram')">📷</a>
+                <a href="https://twitter.com" target="_blank" data-network="twitter" onclick="return handleSocialClick(this, 'twitter')">🐦</a>
+                <a href="https://youtube.com" target="_blank" data-network="youtube" onclick="return handleSocialClick(this, 'youtube')">▶️</a>
+                <a href="https://tiktok.com" target="_blank" data-network="tiktok" onclick="return handleSocialClick(this, 'tiktok')">🎵</a>
+                <div class="admin-trigger" id="adminTrigger" onclick="handleAdminTrigger()"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Player -->
+    <div class="audio-player" id="audioPlayer">
+        <div class="player-info">
+            <h4 id="playerTitle">Titre du beat</h4>
+            <p id="playerArtist">ABELonthetrack</p>
+        </div>
+        <div class="visualizer" id="visualizer">
+            <div class="visualizer-bar" style="animation-delay: 0s"></div>
+            <div class="visualizer-bar" style="animation-delay: 0.1s"></div>
+            <div class="visualizer-bar" style="animation-delay: 0.2s"></div>
+            <div class="visualizer-bar" style="animation-delay: 0.3s"></div>
+            <div class="visualizer-bar" style="animation-delay: 0.4s"></div>
+        </div>
+        <div class="player-controls">
+            <button class="player-btn" onclick="previousTrack()">⏮</button>
+            <button class="player-btn" onclick="togglePlay()" id="playBtn">⏸</button>
+            <button class="player-btn" onclick="nextTrack()">⏭</button>
+        </div>
+        <div class="progress-bar" onclick="seek(event)">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button class="player-btn" onclick="closePlayer()">✕</button>
+    </div>
+
+    <!-- Modals -->
+    <!-- Beat Modal -->
+    <div class="modal" id="beatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter/Modifier un Beat</h3>
+                <button class="modal-close" onclick="closeModal('beatModal')">✕</button>
+            </div>
+            <form onsubmit="saveBeat(event)">
+                <input type="hidden" id="beatId">
+                <div class="form-group">
+                    <label>Titre</label>
+                    <input type="text" id="beatTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" id="beatGenre" required>
+                </div>
+                <div class="form-group">
+                    <label>Durée</label>
+                    <input type="text" id="beatDuration" placeholder="3:45" required>
+                </div>
+                <div class="form-group">
+                    <label>Pochette</label>
+                    <div class="file-upload" onclick="document.getElementById('beatImage').click()">
+                        <p>Cliquer pour choisir une image</p>
+                        <input type="file" id="beatImage" accept="image/*" onchange="previewFile(this, 'beatImagePreview')">
+                    </div>
+                    <img id="beatImagePreview" style="max-width: 100%; margin-top: 1rem; border-radius: 10px; display: none;">
+                </div>
+                <div class="form-group">
+                    <label>Fichier Audio</label>
+                    <div class="file-upload" onclick="document.getElementById('beatAudio').click()">
+                        <p>Cliquer pour choisir un fichier audio</p>
+                        <input type="file" id="beatAudio" accept="audio/*">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Lien du beat (Spotify/YouTube)</label>
+                    <input type="url" id="beatLink" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Collab Modal -->
+    <div class="modal" id="collabModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter/Modifier un Artiste</h3>
+                <button class="modal-close" onclick="closeModal('collabModal')">✕</button>
+            </div>
+            <form onsubmit="saveCollab(event)">
+                <input type="hidden" id="collabId">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="collabName" required>
+                </div>
+                <div class="form-group">
+                    <label>Rôle</label>
+                    <input type="text" id="collabRole" placeholder="Chanteur, Rapper..." required>
+                </div>
+                <div class="form-group">
+                    <label>Morceau</label>
+                    <input type="text" id="collabTrack" placeholder="Titre du morceau">
+                </div>
+                <div class="form-group">
+                    <label>Lien (Instagram/Spotify)</label>
+                    <input type="url" id="collabLink" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Photo</label>
+                    <div class="file-upload" onclick="document.getElementById('collabImage').click()">
+                        <p>Cliquer pour choisir une image</p>
+                        <input type="file" id="collabImage" accept="image/*" onchange="previewFile(this, 'collabImagePreview')">
+                    </div>
+                    <img id="collabImagePreview" style="max-width: 100%; margin-top: 1rem; border-radius: 10px; display: none;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modifier le Service</h3>
+                <button class="modal-close" onclick="closeModal('serviceModal')">✕</button>
+            </div>
+            <form onsubmit="saveService(event)">
+                <input type="hidden" id="serviceId">
+                <div class="form-group">
+                    <label>Titre</label>
+                    <input type="text" id="serviceTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="serviceDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prix</label>
+                    <input type="text" id="servicePrice" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Testimonial Modal -->
+    <div class="modal" id="testimonialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter/Modifier un Témoignage</h3>
+                <button class="modal-close" onclick="closeModal('testimonialModal')">✕</button>
+            </div>
+            <form onsubmit="saveTestimonial(event)">
+                <input type="hidden" id="testimonialId">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="testimonialName" required>
+                </div>
+                <div class="form-group">
+                    <label>Rôle</label>
+                    <input type="text" id="testimonialRole" placeholder="Artiste, Producteur...">
+                </div>
+                <div class="form-group">
+                    <label>Note (1-5)</label>
+                    <input type="number" id="testimonialRating" min="1" max="5" value="5" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="testimonialText" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Photo</label>
+                    <div class="file-upload" onclick="document.getElementById('testimonialImage').click()">
+                        <p>Cliquer pour choisir une image</p>
+                        <input type="file" id="testimonialImage" accept="image/*" onchange="previewFile(this, 'testimonialImagePreview')">
+                    </div>
+                    <img id="testimonialImagePreview" style="max-width: 100%; margin-top: 1rem; border-radius: 10px; display: none;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Section Edit Modal -->
+    <div class="modal" id="sectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modifier la Section</h3>
+                <button class="modal-close" onclick="closeModal('sectionModal')">✕</button>
+            </div>
+            <form onsubmit="saveSection(event)">
+                <input type="hidden" id="sectionId">
+                <div class="form-group">
+                    <label>Titre</label>
+                    <input type="text" id="sectionTitle" required>
+                </div>
+                <div class="form-group" id="sectionDescGroup">
+                    <label>Description</label>
+                    <textarea id="sectionDesc" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Social Link Modal -->
+    <div class="modal" id="socialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modifier le Lien</h3>
+                <button class="modal-close" onclick="closeModal('socialModal')">✕</button>
+            </div>
+            <form onsubmit="saveSocialLink(event)">
+                <input type="hidden" id="socialNetwork">
+                <div class="form-group">
+                    <label>Réseau social</label>
+                    <input type="text" id="socialName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>URL</label>
+                    <input type="url" id="socialUrl" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let beats = JSON.parse(localStorage.getItem('abel_beats')) || [
+            {
+                id: 1,
+                title: "Abidjan By Night",
+                genre: "Coupé-Décalé",
+                duration: "3:24",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%231a1a1a' width='300' height='300'/%3E%3Ctext fill='%23ff6b35' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EAbidjan By Night%3C/text%3E%3C/svg%3E",
+                audio: null,
+                link: "https://open.spotify.com"
+            },
+            {
+                id: 2,
+                title: "Yopougon Groove",
+                genre: "Afrobeat",
+                duration: "2:58",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%231a1a1a' width='300' height='300'/%3E%3Ctext fill='%23ff6b35' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EYopougon Groove%3C/text%3E%3C/svg%3E",
+                audio: null,
+                link: "https://open.spotify.com"
+            },
+            {
+                id: 3,
+                title: "Zouglou Power",
+                genre: "Zouglou",
+                duration: "3:12",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%231a1a1a' width='300' height='300'/%3E%3Ctext fill='%23ff6b35' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EZouglou Power%3C/text%3E%3C/svg%3E",
+                audio: null,
+                link: "https://open.spotify.com"
+            }
+        ];
+
+        let collaborations = JSON.parse(localStorage.getItem('abel_collabs')) || [
+            { id: 1, name: "Didi B", role: "Rappeur", track: "Ténébreux", link: "https://instagram.com", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect fill='%231a1a1a' width='250' height='250'/%3E%3Ctext fill='%23ff6b35' font-size='30' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EDidi B%3C/text%3E%3C/svg%3E" },
+            { id: 2, name: "Suspect 95", role: "Rappeur", track: "Kpakpato", link: "https://instagram.com", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect fill='%231a1a1a' width='250' height='250'/%3E%3Ctext fill='%23ff6b35' font-size='25' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ESuspect 95%3C/text%3E%3C/svg%3E" },
+            { id: 3, name: "Kikimoteleba", role: "Chanteur", track: "Boucan", link: "https://instagram.com", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect fill='%231a1a1a' width='250' height='250'/%3E%3Ctext fill='%23ff6b35' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EKikimoteleba%3C/text%3E%3C/svg%3E" },
+            { id: 4, name: "Bebi Philip", role: "Chanteur", track: "Balaumba", link: "https://instagram.com", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect fill='%231a1a1a' width='250' height='250'/%3E%3Ctext fill='%23ff6b35' font-size='20' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EBebi Philip%3C/text%3E%3C/svg%3E" }
+        ];
+
+        let services = JSON.parse(localStorage.getItem('abel_services')) || [
+            { id: 1, title: "Production sur mesure", desc: "Création de beats personnalisés selon tes besoins", price: "150 000 FCFA/morceau", icon: "🎹" },
+            { id: 2, title: "Session d'enregistrement", desc: "Studio professionnel avec ingénieur du son", price: "75 000 FCFA/session", icon: "🎙️" },
+            { id: 3, title: "Mixage & Mastering", desc: "Finalisation professionnelle de tes morceaux", price: "100 000 FCFA/morceau", icon: "🎛️" },
+            { id: 4, title: "Coaching artistique", desc: "Accompagnement dans ta carrière musicale", price: "50 000 FCFA/heure", icon: "🎓" }
+        ];
+
+        let testimonials = JSON.parse(localStorage.getItem('abel_testimonials')) || [
+            { id: 1, name: "Serge Beynaud", role: "Artiste", rating: 5, text: "ABELonthetrack est un génie ! Les beats qu'il m'a faits ont tout changé.", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%231a1a1a' width='60' height='60'/%3E%3Ctext fill='%23ff6b35' font-size='10' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ESB%3C/text%3E%3C/svg%3E" },
+            { id: 2, name: "Mix Premier", role: "DJ Producteur", rating: 5, text: "Le meilleur producteur d'Abidjan, sans hésitation. Professionnel et créatif.", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%231a1a1a' width='60' height='60'/%3E%3Ctext fill='%23ff6b35' font-size='10' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EMP%3C/text%3E%3C/svg%3E" }
+        ];
+
+        let socialLinks = JSON.parse(localStorage.getItem('abel_social')) || {
+            instagram: "https://instagram.com",
+            twitter: "https://twitter.com",
+            youtube: "https://youtube.com",
+            tiktok: "https://tiktok.com",
+            whatsapp: "https://wa.me/22500000000"
+        };
+
+        let carouselItems = JSON.parse(localStorage.getItem('abel_carousel')) || [
+            { type: 'image', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3Ctext fill='%23ff6b35' font-size='40' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EPodcast%3C/text%3E%3C/svg%3E" },
+            { type: 'image', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3Ctext fill='%23ff6b35' font-size='40' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3ELive Session%3C/text%3E%3C/svg%3E" },
+            { type: 'image', src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3Ctext fill='%23ff6b35' font-size='40' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EBehind The Scenes%3C/text%3E%3C/svg%3E" }
+        ];
+
+        // State
+        let isAdmin = false;
+        let adminClickCount = 0;
+        let adminClickTimer = null;
+        let currentSlide = 0;
+        let currentTrack = 0;
+        let isPlaying = false;
+        let audio = new Audio();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBeats();
+            renderCollabs();
+            renderServices();
+            renderTestimonials();
+            renderCarousel();
+            updateSocialLinks();
+        });
+
+        // Admin Mode
+        function handleAdminTrigger() {
+            adminClickCount++;
+            
+            if (adminClickCount === 1) {
+                adminClickTimer = setTimeout(() => {
+                    adminClickCount = 0;
+                }, 2000);
+            }
+            
+            if (adminClickCount >= 5) {
+                clearTimeout(adminClickTimer);
+                adminClickCount = 0;
+                toggleAdmin();
+            }
+        }
+
+        function toggleAdmin() {
+            isAdmin = !isAdmin;
+            document.body.classList.toggle('admin-mode', isAdmin);
+            document.getElementById('adminBadge').classList.toggle('active', isAdmin);
+            document.getElementById('adminToggleBtn').style.display = isAdmin ? 'block' : 'none';
+            document.getElementById('adminTrigger').classList.toggle('active', isAdmin);
+        }
+
+        // Render Functions
+        function renderBeats() {
+            const grid = document.getElementById('beatsGrid');
+            grid.innerHTML = beats.map(beat => `
+                <div class="beat-card">
+                    <div class="admin-actions">
+                        <button class="admin-btn admin-btn-edit" onclick="editBeat(${beat.id})">✏️</button>
+                        <button class="admin-btn admin-btn-delete" onclick="deleteBeat(${beat.id})">🗑️</button>
+                    </div>
+                    <div class="beat-image">
+                        <img src="${beat.image}" alt="${beat.title}">
+                        <div class="beat-overlay">
+                            <div class="play-btn" onclick="playBeat(${beat.id})"></div>
+                        </div>
+                    </div>
+                    <div class="beat-info">
+                        <h3>${beat.title}</h3>
+                        <div class="beat-meta">
+                            <span>${beat.genre}</span>
+                            <span>${beat.duration}</span>
+                        </div>
+                        <div class="beat-actions">
+                            ${beat.audio ? `<button class="beat-btn beat-btn-download" onclick="downloadBeat(${beat.id})">⬇ Télécharger</button>` : ''}
+                            ${beat.link ? `<button class="beat-btn beat-btn-link" onclick="window.open('${beat.link}', '_blank')">▶ Écouter</button>` : ''}
+                            <button class="beat-btn beat-btn-whatsapp" onclick="window.open('${socialLinks.whatsapp}', '_blank')">💬 Exclusivité</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCollabs() {
+            const scroll = document.getElementById('collabsScroll');
+            const items = collaborations.map(c => `
+                <div class="collab-card">
+                    <div class="admin-actions" style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                        <button class="admin-btn admin-btn-edit" onclick="editCollab(${c.id})">✏️</button>
+                        <button class="admin-btn admin-btn-delete" onclick="deleteCollab(${c.id})">🗑️</button>
+                    </div>
+                    <img src="${c.image}" alt="${c.name}">
+                    <div class="collab-info">
+                        <h3>${c.name}</h3>
+                        <p>${c.role}</p>
+                        ${c.track ? `<p style="font-size: 0.8rem; color: var(--primary);">"${c.track}"</p>` : ''}
+                        ${c.link ? `<a href="${c.link}" target="_blank">Voir le profil →</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            // Duplicate for infinite scroll
+            scroll.innerHTML = items + items;
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = services.map(s => `
+                <div class="service-card">
+                    <button class="edit-service-btn" onclick="editService(${s.id})">✏️</button>
+                    <div class="service-icon">${s.icon}</div>
+                    <h3>${s.title}</h3>
+                    <p>${s.desc}</p>
+                    <div class="service-price">${s.price}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderTestimonials() {
+            const grid = document.getElementById('testimonialsGrid');
+            grid.innerHTML = testimonials.map(t => `
+                <div class="testimonial-card">
+                    <div class="admin-actions" style="position: absolute; top: 10px; right: 10px;">
+                        <button class="admin-btn admin-btn-edit" onclick="editTestimonial(${t.id})">✏️</button>
+                        <button class="admin-btn admin-btn-delete" onclick="deleteTestimonial(${t.id})">🗑️</button>
+                    </div>
+                    <div class="testimonial-header">
+                        <img src="${t.image}" alt="${t.name}">
+                        <div>
+                            <h4>${t.name}</h4>
+                            <p>${t.role}</p>
+                        </div>
+                    </div>
+                    <div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+                    <p class="testimonial-text">"${t.text}"</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCarousel() {
+            const container = document.getElementById('carouselContainer');
+            const dots = document.getElementById('carouselDots');
+            
+            container.innerHTML = carouselItems.map((item, i) => `
+                <div class="carousel-slide ${i === 0 ? 'active' : ''}" data-index="${i}">
+                    ${item.type === 'video' 
+                        ? `<video src="${item.src}" autoplay muted loop></video>`
+                        : `<img src="${item.src}" alt="Slide ${i + 1}">`
+                    }
+                </div>
+            `).join('');
+            
+            dots.innerHTML = carouselItems.map((_, i) => `
+                <div class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>
+            `).join('');
+        }
+
+        function updateSocialLinks() {
+            document.querySelectorAll('[data-network]').forEach(el => {
+                const network = el.dataset.network;
+                if (socialLinks[network]) {
+                    el.href = socialLinks[network];
+                }
+            });
+        }
+
+        // Carousel Functions
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselItems.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + carouselItems.length) % carouselItems.length;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            document.querySelectorAll('.carousel-slide').forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlide);
+            });
+            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Audio Player
+        function playBeat(id) {
+            const beat = beats.find(b => b.id === id);
+            if (!beat) return;
+            
+            currentTrack = beats.indexOf(beat);
+            document.getElementById('playerTitle').textContent = beat.title;
+            document.getElementById('audioPlayer').classList.add('active');
+            
+            if (beat.audio) {
+                audio.src = beat.audio;
+                audio.play();
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸';
+            }
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                document.getElementById('playBtn').textContent = '▶';
+            } else {
+                audio.play();
+                document.getElementById('playBtn').textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function previousTrack() {
+            currentTrack = (currentTrack - 1 + beats.length) % beats.length;
+            playBeat(beats[currentTrack].id);
+        }
+
+        function nextTrack() {
+            currentTrack = (currentTrack + 1) % beats.length;
+            playBeat(beats[currentTrack].id);
+        }
+
+        function seek(e) {
+            const bar = e.currentTarget;
+            const clickX = e.offsetX;
+            const width = bar.offsetWidth;
+            const percent = clickX / width;
+            audio.currentTime = percent * audio.duration;
+        }
+
+        function closePlayer() {
+            audio.pause();
+            isPlaying = false;
+            document.getElementById('audioPlayer').classList.remove('active');
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+        });
+
+        // Download Beat
+        function downloadBeat(id) {
+            const beat = beats.find(b => b.id === id);
+            if (beat && beat.audio) {
+                const a = document.createElement('a');
+                a.href = beat.audio;
+                a.download = beat.title + '.mp3';
+                a.click();
+            }
+        }
+
+        // Modal Functions
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            // Reset forms
+            document.querySelectorAll('.modal form').forEach(f => f.reset());
+            document.querySelectorAll('.modal img[id$="Preview"]').forEach(img => img.style.display = 'none');
+        }
+
+        function previewFile(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Save Functions
+        function saveBeat(e) {
+            e.preventDefault();
+            const id = document.getElementById('beatId').value;
+            const title = document.getElementById('beatTitle').value;
+            const genre = document.getElementById('beatGenre').value;
+            const duration = document.getElementById('beatDuration').value;
+            const link = document.getElementById('beatLink').value;
+            
+            const imageInput = document.getElementById('beatImage');
+            const audioInput = document.getElementById('beatAudio');
+            
+            const processBeat = (imageData, audioData) => {
+                const beatData = {
+                    id: id ? parseInt(id) : Date.now(),
+                    title, genre, duration, link,
+                    image: imageData || (id ? beats.find(b => b.id == id)?.image : null),
+                    audio: audioData || (id ? beats.find(b => b.id == id)?.audio : null)
+                };
+                
+                if (id) {
+                    const index = beats.findIndex(b => b.id == id);
+                    beats[index] = beatData;
+                } else {
+                    beats.unshift(beatData);
+                }
+                
+                localStorage.setItem('abel_beats', JSON.stringify(beats));
+                renderBeats();
+                closeModal('beatModal');
+            };
+            
+            let imagePromise = Promise.resolve(null);
+            let audioPromise = Promise.resolve(null);
+            
+            if (imageInput.files[0]) {
+                const reader = new FileReader();
+                imagePromise = new Promise(resolve => {
+                    reader.onload = e => resolve(e.target.result);
+                    reader.readAsDataURL(imageInput.files[0]);
+                });
+            }
+            
+            if (audioInput.files[0]) {
+                const reader = new FileReader();
+                audioPromise = new Promise(resolve => {
+                    reader.onload = e => resolve(e.target.result);
+                    reader.readAsDataURL(audioInput.files[0]);
+                });
+            }
+            
+            Promise.all([imagePromise, audioPromise]).then(([img, aud]) => {
+                processBeat(img, aud);
+            });
+        }
+
+        function editBeat(id) {
+            const beat = beats.find(b => b.id === id);
+            if (!beat) return;
+            
+            document.getElementById('beatId').value = beat.id;
+            document.getElementById('beatTitle').value = beat.title;
+            document.getElementById('beatGenre').value = beat.genre;
+            document.getElementById('beatDuration').value = beat.duration;
+            document.getElementById('beatLink').value = beat.link || '';
+            
+            if (beat.image) {
+                document.getElementById('beatImagePreview').src = beat.image;
+                document.getElementById('beatImagePreview').style.display = 'block';
+            }
+            
+            openModal('beatModal');
+        }
+
+        function deleteBeat(id) {
+            if (confirm('Supprimer ce beat ?')) {
+                beats = beats.filter(b => b.id !== id);
+                localStorage.setItem('abel_beats', JSON.stringify(beats));
+                renderBeats();
+            }
+        }
+
+        function saveCollab(e) {
+            e.preventDefault();
+            const id = document.getElementById('collabId').value;
+            const name = document.getElementById('collabName').value;
+            const role = document.getElementById('collabRole').value;
+            const track = document.getElementById('collabTrack').value;
+            const link = document.getElementById('collabLink').value;
+            const imageInput = document.getElementById('collabImage');
+            
+            const processCollab = (imageData) => {
+                const collabData = {
+                    id: id ? parseInt(id) : Date.now(),
+                    name, role, track, link,
+                    image: imageData || (id ? collaborations.find(c => c.id == id)?.image : null)
+                };
+                
+                if (id) {
+                    const index = collaborations.findIndex(c => c.id == id);
+                    collaborations[index] = collabData;
+                } else {
+                    collaborations.push(collabData);
+                }
+                
+                localStorage.setItem('abel_collabs', JSON.stringify(collaborations));
+                renderCollabs();
+                closeModal('collabModal');
+            };
+            
+            if (imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => processCollab(e.target.result);
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                processCollab(null);
+            }
+        }
+
+        function editCollab(id) {
+            const collab = collaborations.find(c => c.id === id);
+            if (!collab) return;
+            
+            document.getElementById('collabId').value = collab.id;
+            document.getElementById('collabName').value = collab.name;
+            document.getElementById('collabRole').value = collab.role;
+            document.getElementById('collabTrack').value = collab.track || '';
+            document.getElementById('collabLink').value = collab.link || '';
+            
+            if (collab.image) {
+                document.getElementById('collabImagePreview').src = collab.image;
+                document.getElementById('collabImagePreview').style.display = 'block';
+            }
+            
+            openModal('collabModal');
+        }
+
+        function deleteCollab(id) {
+            if (confirm('Supprimer cet artiste ?')) {
+                collaborations = collaborations.filter(c => c.id !== id);
+                localStorage.setItem('abel_collabs', JSON.stringify(collaborations));
+                renderCollabs();
+            }
+        }
+
+        function saveService(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('serviceId').value);
+            const title = document.getElementById('serviceTitle').value;
+            const desc = document.getElementById('serviceDesc').value;
+            const price = document.getElementById('servicePrice').value;
+            
+            const index = services.findIndex(s => s.id === id);
+            if (index !== -1) {
+                services[index] = { ...services[index], title, desc, price };
+                localStorage.setItem('abel_services', JSON.stringify(services));
+                renderServices();
+                closeModal('serviceModal');
+            }
+        }
+
+        function editService(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+            
+            document.getElementById('serviceId').value = service.id;
+            document.getElementById('serviceTitle').value = service.title;
+            document.getElementById('serviceDesc').value = service.desc;
+            document.getElementById('servicePrice').value = service.price;
+            
+            openModal('serviceModal');
+        }
+
+        function saveTestimonial(e) {
+            e.preventDefault();
+            const id = document.getElementById('testimonialId').value;
+            const name = document.getElementById('testimonialName').value;
+            const role = document.getElementById('testimonialRole').value;
+            const rating = parseInt(document.getElementById('testimonialRating').value);
+            const text = document.getElementById('testimonialText').value;
+            const imageInput = document.getElementById('testimonialImage');
+            
+            const processTestimonial = (imageData) => {
+                const testimonialData = {
+                    id: id ? parseInt(id) : Date.now(),
+                    name, role, rating, text,
+                    image: imageData || (id ? testimonials.find(t => t.id == id)?.image : null)
+                };
+                
+                if (id) {
+                    const index = testimonials.findIndex(t => t.id == id);
+                    testimonials[index] = testimonialData;
+                } else {
+                    testimonials.push(testimonialData);
+                }
+                
+                localStorage.setItem('abel_testimonials', JSON.stringify(testimonials));
+                renderTestimonials();
+                closeModal('testimonialModal');
+            };
+            
+            if (imageInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => processTestimonial(e.target.result);
+                reader.readAsDataURL(imageInput.files[0]);
+            } else {
+                processTestimonial(null);
+            }
+        }
+
+        function editTestimonial(id) {
+            const t = testimonials.find(t => t.id === id);
+            if (!t) return;
+            
+            document.getElementById('testimonialId').value = t.id;
+            document.getElementById('testimonialName').value = t.name;
+            document.getElementById('testimonialRole').value = t.role;
+            document.getElementById('testimonialRating').value = t.rating;
+            document.getElementById('testimonialText').value = t.text;
+            
+            if (t.image) {
+                document.getElementById('testimonialImagePreview').src = t.image;
+                document.getElementById('testimonialImagePreview').style.display = 'block';
+            }
+            
+            openModal('testimonialModal');
+        }
+
+        function deleteTestimonial(id) {
+            if (confirm('Supprimer ce témoignage ?')) {
+                testimonials = testimonials.filter(t => t.id !== id);
+                localStorage.setItem('abel_testimonials', JSON.stringify(testimonials));
+                renderTestimonials();
+            }
+        }
+
+        // Section Edit
+        function editSection(section) {
+            document.getElementById('sectionId').value = section;
+            
+            const titles = {
+                hero: document.getElementById('heroTitle').textContent,
+                bio: 'Biographie',
+                portfolio: 'Portfolio',
+                collabs: 'Collaborations',
+                services: 'Services',
+                testimonials: 'Témoignages',
+                booking: 'Réservation',
+                contact: 'Contact'
+            };
+            
+            document.getElementById('sectionTitle').value = titles[section] || '';
+            document.getElementById('sectionDescGroup').style.display = 
+                ['hero', 'bio'].includes(section) ? 'block' : 'none';
+            
+            if (section === 'hero') {
+                document.getElementById('sectionDesc').value = document.getElementById('heroSubtitle').textContent;
+            } else if (section === 'bio') {
+                document.getElementById('sectionDesc').value = document.getElementById('bioText1').textContent;
+            }
+            
+            openModal('sectionModal');
+        }
+
+        function saveSection(e) {
+            e.preventDefault();
+            const section = document.getElementById('sectionId').value;
+            const title = document.getElementById('sectionTitle').value;
+            const desc = document.getElementById('sectionDesc').value;
+            
+            if (section === 'hero') {
+                document.getElementById('heroTitle').textContent = title;
+                document.getElementById('heroSubtitle').textContent = desc;
+            } else if (section === 'bio') {
+                document.querySelector('.bio h2').innerHTML = title + ' <button class="edit-title-btn" onclick="editSection(\'bio\')">Modifier</button>';
+                document.getElementById('bioText1').textContent = desc;
+            }
+            
+            localStorage.setItem(`abel_section_${section}`, JSON.stringify({ title, desc }));
+            closeModal('sectionModal');
+        }
+
+        // Social Links
+        function handleSocialClick(element, network) {
+            if (!isAdmin) return true;
+            
+            document.getElementById('socialNetwork').value = network;
+            document.getElementById('socialName').value = network.charAt(0).toUpperCase() + network.slice(1);
+            document.getElementById('socialUrl').value = socialLinks[network] || '';
+            
+            openModal('socialModal');
+            return false;
+        }
+
+        function saveSocialLink(e) {
+            e.preventDefault();
+            const network = document.getElementById('socialNetwork').value;
+            const url = document.getElementById('socialUrl').value;
+            
+            socialLinks[network] = url;
+            localStorage.setItem('abel_social', JSON.stringify(socialLinks));
+            updateSocialLinks();
+            closeModal('socialModal');
+        }
+
+        // Booking
+        function handleBooking(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            alert(`Demande envoyée !\n\nNom: ${data.name}\nEmail: ${data.email}\nTéléphone: ${data.phone}\nService: ${data.service}\nDate: ${data.date}\n\nNous vous contacterons bientôt.`);
+            e.target.reset();
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.nav-links');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            nav.style.position = 'absolute';
+            nav.style.top = '100%';
+            nav.style.left = '0';
+            nav.style.right = '0';
+            nav.style.flexDirection = 'column';
+            nav.style.background = 'var(--dark-light)';
+            nav.style.padding = '1rem';
+        }
+
+        // Close modals on outside click
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
